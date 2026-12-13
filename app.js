@@ -7,12 +7,14 @@ const themeToggle = document.getElementById("theme-toggle");
 const tasks = [];
 
 function updateCounter() {
-  const doneCount = tasks.filter((task) => task.done == true).length;
+  const doneCount = tasks.filter((task) => task.done === true).length;
   taskCounter.textContent = `${doneCount} de ${tasks.length} concluídas`;
 }
 
 function toggleTheme() {
-  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.toggle("dark");
+  themeToggle.textContent = isDark ? "Tema Claro" : "Tema Escuro";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
 }
 
 function renderTasks() {
