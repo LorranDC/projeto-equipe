@@ -21,13 +21,14 @@ function toggleTheme() {
 }
 
 function getFilteredTasks() {
+  const indexedTasks = tasks.map((task, index) => ({ task, index }));
   if (currentFilter === "pending") {
-    return tasks.filter((task) => !task.done);
+    return indexedTasks.filter(({ task }) => !task.done);
   }
   if (currentFilter === "done") {
-    return tasks.filter((task) => task.done);
+    return indexedTasks.filter(({ task }) => task.done);
   }
-  return tasks;
+  return indexedTasks;
 }
 
 function renderTasks() {
@@ -35,7 +36,7 @@ function renderTasks() {
   updateCounter();
 
   const filteredTasks = getFilteredTasks();
-  filteredTasks.forEach((task, index) => {
+  filteredTasks.forEach(({ task, index }) => {
     const li = document.createElement("li");
     li.className = task.done ? "task-item done" : "task-item";
 
@@ -93,7 +94,9 @@ filterGroup.addEventListener("click", (event) => {
   }
   currentFilter = button.dataset.filter;
   document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn === button);
+    const isActive = btn === button;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
   });
   renderTasks();
 });
