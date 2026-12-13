@@ -1,11 +1,25 @@
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
 const taskList = document.getElementById("task-list");
+const taskCounter = document.getElementById("task-counter");
+const themeToggle = document.getElementById("theme-toggle");
 
 const tasks = [];
 
+function updateCounter() {
+  const doneCount = tasks.filter((task) => task.done === true).length;
+  taskCounter.textContent = `${doneCount} de ${tasks.length} concluídas`;
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark");
+  themeToggle.textContent = isDark ? "Tema Claro" : "Tema Escuro";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
 function renderTasks() {
   taskList.innerHTML = "";
+  updateCounter();
 
   tasks.forEach((task, index) => {
     const li = document.createElement("li");
@@ -50,6 +64,8 @@ function removeTask(index) {
   tasks.splice(index, 1);
   renderTasks();
 }
+
+themeToggle.addEventListener("click", toggleTheme);
 
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();

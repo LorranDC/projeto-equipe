@@ -7,6 +7,15 @@
   --border-color: #e2e8f0;
 }
 
+body.dark {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-color: #f1f5f9;
+  --muted-color: #94a3b8;
+  --primary-color: #3b82f6;
+  --border-color: #334155;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -43,6 +52,22 @@ body {
 
 .header h1 {
   font-size: 1.25rem;
+}
+
+.theme-toggle {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.task-counter {
+  font-size: 0.875rem;
+  color: var(--muted-color);
+  margin-bottom: 1rem;
 }
 
 .task-form {
