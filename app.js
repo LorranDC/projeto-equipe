@@ -51,7 +51,11 @@ function renderTasks() {
 }
 
 function addTask(text) {
-  tasks.push({ text: text, done: false });
+  const trimmed = text.trim();
+  if (trimmed == "") {
+    return;
+  }
+  tasks.push({ text: trimmed, done: false });
   renderTasks();
 }
 
@@ -71,4 +75,5 @@ taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
   addTask(taskInput.value);
   taskInput.value = "";
+  taskInput.focus();
 });
