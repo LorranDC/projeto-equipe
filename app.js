@@ -6,18 +6,46 @@ const themeToggle = document.getElementById("theme-toggle");
 const formError = document.getElementById("form-error");
 const filterGroup = document.getElementById("filter-group");
 
-const tasks = [];
+const STORAGE_KEYS = {
+  tasks: "projeto-equipe-tasks",
+  theme: "projeto-equipe-theme",
+};
+
+function loadTasks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.tasks);
+    if (!raw) {
+      return [];
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+const tasks = loadTasks();
 let currentFilter = "all";
+
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
+}
 
 function updateCounter() {
   const doneCount = tasks.filter((task) => task.done === true).length;
   taskCounter.textContent = `${doneCount} de ${tasks.length} concluídas`;
 }
 
-function toggleTheme() {
-  const isDark = document.body.classList.toggle("dark");
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
   themeToggle.textContent = isDark ? "Tema Claro" : "Tema Escuro";
   themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+function toggleTheme() {
+  const isDark = !document.body.classList.contains("dark");
+  applyTheme(isDark);
+  localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
 }
 
 function getFilteredTasks() {
@@ -71,17 +99,20 @@ function addTask(text) {
     return false;
   }
   tasks.push({ text: trimmed, done: false });
+  saveTasks();
   renderTasks();
   return true;
 }
 
 function toggleTask(index) {
   tasks[index].done = !tasks[index].done;
+  saveTasks();
   renderTasks();
 }
 
 function removeTask(index) {
   tasks.splice(index, 1);
+  saveTasks();
   renderTasks();
 }
 
@@ -119,3 +150,6 @@ taskForm.addEventListener("submit", (event) => {
   taskInput.value = "";
   taskInput.focus();
 });
+
+applyTheme(localStorage.getItem(STORAGE_KEYS.theme) === "dark");
+renderTasks();
