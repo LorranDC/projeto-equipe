@@ -15,6 +15,12 @@
 
     <p id="task-counter" class="task-counter">0 de 0 concluídas</p>
 
+    <div id="filter-group" class="filters" role="group" aria-label="Filtrar tarefas">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todas</button>
+      <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pendentes</button>
+      <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Concluídas</button>
+    </div>
+
     <form id="task-form" class="task-form">
       <input
         id="task-input"

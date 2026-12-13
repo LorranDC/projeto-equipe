@@ -4,8 +4,10 @@ const taskList = document.getElementById("task-list");
 const taskCounter = document.getElementById("task-counter");
 const themeToggle = document.getElementById("theme-toggle");
 const formError = document.getElementById("form-error");
+const filterGroup = document.getElementById("filter-group");
 
 const tasks = [];
+let currentFilter = "all";
 
 function updateCounter() {
   const doneCount = tasks.filter((task) => task.done === true).length;
@@ -18,11 +20,23 @@ function toggleTheme() {
   themeToggle.setAttribute("aria-pressed", String(isDark));
 }
 
+function getFilteredTasks() {
+  const indexedTasks = tasks.map((task, index) => ({ task, index }));
+  if (currentFilter === "pending") {
+    return indexedTasks.filter(({ task }) => !task.done);
+  }
+  if (currentFilter === "done") {
+    return indexedTasks.filter(({ task }) => task.done);
+  }
+  return indexedTasks;
+}
+
 function renderTasks() {
   taskList.innerHTML = "";
   updateCounter();
 
-  tasks.forEach((task, index) => {
+  const filteredTasks = getFilteredTasks();
+  filteredTasks.forEach(({ task, index }) => {
     const li = document.createElement("li");
     li.className = task.done ? "task-item done" : "task-item";
 
@@ -72,6 +86,20 @@ function removeTask(index) {
 }
 
 themeToggle.addEventListener("click", toggleTheme);
+
+filterGroup.addEventListener("click", (event) => {
+  const button = event.target.closest(".filter-btn");
+  if (!button) {
+    return;
+  }
+  currentFilter = button.dataset.filter;
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    const isActive = btn === button;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+  renderTasks();
+});
 
 taskInput.addEventListener("input", () => {
   if (formError.textContent) {
