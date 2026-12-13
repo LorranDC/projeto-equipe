@@ -11,7 +11,20 @@ const STORAGE_KEYS = {
   theme: "projeto-equipe-theme",
 };
 
-const tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks)) || [];
+function loadTasks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.tasks);
+    if (!raw) {
+      return [];
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+const tasks = loadTasks();
 let currentFilter = "all";
 
 function saveTasks() {
@@ -23,10 +36,15 @@ function updateCounter() {
   taskCounter.textContent = `${doneCount} de ${tasks.length} concluídas`;
 }
 
-function toggleTheme() {
-  const isDark = document.body.classList.toggle("dark");
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
   themeToggle.textContent = isDark ? "Tema Claro" : "Tema Escuro";
   themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+function toggleTheme() {
+  const isDark = !document.body.classList.contains("dark");
+  applyTheme(isDark);
   localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
 }
 
@@ -133,7 +151,5 @@ taskForm.addEventListener("submit", (event) => {
   taskInput.focus();
 });
 
-if (localStorage.getItem(STORAGE_KEYS.theme) === "dark") {
-  document.body.classList.add("dark");
-}
+applyTheme(localStorage.getItem(STORAGE_KEYS.theme) === "dark");
 renderTasks();
