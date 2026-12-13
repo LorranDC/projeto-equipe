@@ -3,6 +3,7 @@ const taskInput = document.getElementById("task-input");
 const taskList = document.getElementById("task-list");
 const taskCounter = document.getElementById("task-counter");
 const themeToggle = document.getElementById("theme-toggle");
+const formError = document.getElementById("form-error");
 
 const tasks = [];
 
@@ -51,8 +52,13 @@ function renderTasks() {
 }
 
 function addTask(text) {
-  tasks.push({ text: text, done: false });
+  const trimmed = String(text ?? "").trim();
+  if (!trimmed) {
+    return false;
+  }
+  tasks.push({ text: trimmed, done: false });
   renderTasks();
+  return true;
 }
 
 function toggleTask(index) {
@@ -67,8 +73,21 @@ function removeTask(index) {
 
 themeToggle.addEventListener("click", toggleTheme);
 
+taskInput.addEventListener("input", () => {
+  if (formError.textContent) {
+    formError.textContent = "";
+  }
+});
+
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  addTask(taskInput.value);
+  const added = addTask(taskInput.value);
+  if (!added) {
+    formError.textContent = "Digite uma tarefa válida antes de adicionar.";
+    taskInput.focus();
+    return;
+  }
+  formError.textContent = "";
   taskInput.value = "";
+  taskInput.focus();
 });
