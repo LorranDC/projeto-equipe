@@ -94,6 +94,13 @@ body {
   cursor: pointer;
 }
 
+.form-error {
+  font-size: 0.825rem;
+  color: #dc2626;
+  margin-bottom: 0.75rem;
+  min-height: 1.1rem;
+}
+
 .task-list {
   list-style: none;
   display: flex;
